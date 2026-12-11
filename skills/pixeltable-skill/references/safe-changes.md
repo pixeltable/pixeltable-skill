@@ -13,8 +13,9 @@ Show the user what will happen and get a yes before any of these:
 - any command with `--allow-destructive`;
 - adding a computed column that calls a paid model to a table that has rows: it runs once per
   existing row. Say how many rows (`pxt count PATH`) and which model;
-- `pxt recompute` of a column that calls a paid model, directly or through its dependents (recompute
-  cascades unless given `--no-cascade`);
+- `pxt recompute` of a column that calls a paid model, directly or through its dependents. Recompute
+  always recomputes the dependent columns in the table and its views (no opt-out), so count the
+  paid-model dependents too;
 - resolving an UNSUPPORTED change by renaming or dropping a column that has data.
 
 A command that `pxt` refuses prints a `next:` line with the command that finishes the job. Run it when it does what

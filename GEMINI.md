@@ -17,7 +17,8 @@ and anti-patterns. For how the installed Pixeltable behaves in an area, run `pxt
 Do not copy those files into this context, and do not invent a second apply path.
 
 Start from `pxt init` then `pxt service example --out app.py` (or `pxt schema example --brief`).
-Then `pxt schema update app.py my_app`. Agent-facing `pxt service update` needs `-f`.
+Then `pxt schema update app.py my_app`. Agent-facing `pxt service update` examples carry `-f`:
+redeploying a running local service asks for confirmation, and an agent has no TTY.
 
 ## MCP servers in this extension
 

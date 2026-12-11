@@ -5,7 +5,7 @@ license: Apache-2.0
 allowed-tools: []
 metadata:
   author: Pixeltable
-  version: 2.15.0
+  version: 2.15.1
   type: documentation
   executes-code: false
   category: data-infrastructure
@@ -118,7 +118,7 @@ pxt service example --out app.py      # then write your design into it
 pxt schema check app.py
 pxt lint app.py                       # phase 5: allow 10 minutes; repeat until it reports no findings
 pxt schema update app.py my_app       # phase 6: the first table is created here
-pxt service update app.py my_app -f   # -f: an agent has no TTY to answer the prompt
+pxt service update app.py my_app -f   # -f: redeploying a running local service asks for confirmation, and an agent has no TTY
 pxt service list                      # the URL of each service
 ```
 

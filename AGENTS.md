@@ -22,7 +22,7 @@ gemini-extension.json     # Gemini CLI extension + gallery listing
 GEMINI.md                 # Gemini CLI context; points at skills/, does not copy them
 ```
 
-Manifests: root `plugin.json` (portable), `.plugin/plugin.json`, `.cursor-plugin/plugin.json`, `.claude-plugin/`, `.codex-plugin/` (compatibility), `package.json`, and `gemini-extension.json`. Keep plugin name `pixeltable` and versions in sync (`2.15.0`).
+Manifests: root `plugin.json` (portable), `.plugin/plugin.json`, `.cursor-plugin/plugin.json`, `.claude-plugin/`, `.codex-plugin/` (compatibility), `package.json`, and `gemini-extension.json`. Keep plugin name `pixeltable` and versions in sync (`2.15.1`).
 
 ## Architecture: judgment here, release behavior in core
 
@@ -64,7 +64,7 @@ pixeltable repository, instead of accepting it here.
 - Keep SKILL.md under 500 lines (enforced by `validate_plugin.py`).
 - Fenced ```python blocks in `skills/`, `agents/`, `commands/`, and `GEMINI.md` must pass the hook's own `error` checks -- the validator imports `CHECKS` and runs them. Quote a wrong form in prose or a traps table, never in a code block.
 - `GEMINI.md` is Gemini CLI session context. Point it at `skills/pixeltable-skill/`; do not duplicate `SKILL.md`. Gemini loads `skills/*/SKILL.md` on its own.
-- Agent-facing `pxt service update` examples carry `-f`: an agent has no TTY, and without the flag a pending update exits 3.
+- Agent-facing `pxt service update` examples carry `-f`: redeploying a running local service asks for confirmation, and an agent has no TTY.
 - Run `python3 scripts/validate_plugin.py` and `python3 tests/test_hooks.py` after any change.
 - Re-verify against the current Pixeltable release before a version bump: the record of the last pass is `docs/review-<skill version>.md`.
 

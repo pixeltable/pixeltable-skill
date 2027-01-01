@@ -209,9 +209,9 @@ nearest = Items.where(Items.sku != sku).order_by(sim, asc=False).limit(3).select
 
 **Values computed from other rows.** Counts, rates, groupings, the first row per key, duplicates, rankings and
 per-parent totals come from a `group_by()` query, evaluated on the current rows each time it runs. Where each row
-needs its group's value, collect the grouped query and look its rows up by key. Do not compute the groups in a
-Python loop over `.collect()` results, and do not call a `@pxt.query` once per row for them. `pxt guide queries`
-says which queries this release supports.
+needs its group's value, `pxt guide queries` says whether this release computes it in the same `select()` or
+whether to collect the grouped query and look its rows up by key. Do not compute the groups in a Python loop over
+`.collect()` results, and do not call a `@pxt.query` once per row for them.
 
 ## Apps vs notebooks
 

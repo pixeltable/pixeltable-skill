@@ -5,7 +5,7 @@ license: Apache-2.0
 allowed-tools: []
 metadata:
   author: Pixeltable
-  version: 2.15.0
+  version: 2.15.1
   type: documentation
   executes-code: false
   category: data-infrastructure
@@ -118,7 +118,7 @@ pxt service example --out app.py      # then write your design into it
 pxt schema check app.py
 pxt lint app.py                       # phase 5: allow 10 minutes; repeat until it reports no findings
 pxt schema update app.py my_app       # phase 6: the first table is created here
-pxt service update app.py my_app -f   # -f: an agent has no TTY to answer the prompt
+pxt service update app.py my_app -f   # -f: redeploying a running local service asks for confirmation, and an agent has no TTY
 pxt service list                      # the URL of each service
 ```
 
@@ -209,9 +209,9 @@ nearest = Items.where(Items.sku != sku).order_by(sim, asc=False).limit(3).select
 
 **Values computed from other rows.** Counts, rates, groupings, the first row per key, duplicates, rankings and
 per-parent totals come from a `group_by()` query, evaluated on the current rows each time it runs. Where each row
-needs its group's value, collect the grouped query and look its rows up by key. Do not compute the groups in a
-Python loop over `.collect()` results, and do not call a `@pxt.query` once per row for them. `pxt guide queries`
-says which queries this release supports.
+needs its group's value, `pxt guide queries` says whether this release computes it in the same `select()` or
+whether to collect the grouped query and look its rows up by key. Do not compute the groups in a Python loop over
+`.collect()` results, and do not call a `@pxt.query` once per row for them.
 
 ## Apps vs notebooks
 

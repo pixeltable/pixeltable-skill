@@ -347,7 +347,7 @@ def main():
         n = len(sf.read_text(encoding="utf-8", errors="ignore").splitlines())
         check(n < 500, f"{sf.relative_to(ROOT)}: {n} lines, must stay under 500")
 
-    # 9. An agent has no TTY, and a pending `pxt service update` without -f exits 3 there.
+    # 9. Redeploying a running local service asks for confirmation, and an agent has no TTY.
     shell_fence = re.compile(r"^```(?:bash|sh|shell)\n(.*?)^```", re.DOTALL | re.MULTILINE)
     for md in iter_agent_docs():
         for block in shell_fence.findall(md.read_text(encoding="utf-8", errors="ignore")):

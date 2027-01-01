@@ -4,7 +4,7 @@ Multimodal RAG, video search, image similarity search, agent memory, and embeddi
 
 This plugin teaches AI coding assistants to build Pixeltable applications: tables with computed columns, embedding indexes and vector search, RAG, tool-calling agents, and video, audio, image, and document pipelines across 25+ AI providers. The agent declares the schema as `TableModel` classes in `app.py`, creates the tables with `pxt schema update`, and serves HTTP routes with `pxt service update`.
 
-Verified against Pixeltable 0.7.11 on 2026-09-28: [docs/review-2.12.0.md](docs/review-2.12.0.md). Later reviews: [2.13.0](docs/review-2.13.0.md), [2.14.0](docs/review-2.14.0.md).
+Verified against Pixeltable 0.7.11 on 2026-09-28: [docs/review-2.12.0.md](docs/review-2.12.0.md). Later reviews: [2.13.0](docs/review-2.13.0.md), [2.14.0](docs/review-2.14.0.md), [2.15.1](docs/review-2.15.1.md).
 
 ## Install
 
